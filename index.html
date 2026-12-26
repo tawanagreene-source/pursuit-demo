@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Pursuit • Synthetic workflow demonstration</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#142f42;--teal:#08685e;--muted:#526776;--line:#d8e1e1;--mint:#e1f3ec;--light:#f4f7f6}
+body{margin:0;background:var(--light);color:var(--ink);font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;font-weight:600;cursor:pointer;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #c6d3d6;border-radius:9px;padding:10px 15px;min-height:44px;font-size:14px}button:hover{border-color:var(--teal);background:#edf7f4}button:focus-visible,summary:focus-visible{outline:3px solid #dd942b;outline-offset:2px}button:disabled{opacity:.76;cursor:default}.row>*{min-width:0;overflow-wrap:anywhere}.panel,.grid>*{min-width:0}.facts dd{overflow-wrap:anywhere}.hero .tools button{min-width:0}button.primary{color:white;background:var(--teal);border-color:var(--teal)}button.primary:hover{background:#064d47}
+svg{width:19px;height:19px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1176px,92%);margin:auto}header{background:#112d40;color:white}
+.flex,header .wrap,.brand,.tools,.hero,.meta,.bar,.tags{display:flex;align-items:center;gap:12px}header .wrap,.hero,.bar{justify-content:space-between}header .wrap{min-height:73px}.brand{font:bold 30px Georgia,serif;letter-spacing:-.8px}.brand svg{width:34px;height:34px;color:#82ddc6}.brand small{border-left:1px solid #547080;padding-left:15px;color:#c1ddd9;font:600 12px system-ui;letter-spacing:1px;text-transform:uppercase}
+header button{background:transparent;color:#effafa;border-color:transparent;font-weight:500;padding:8px 10px}header button:hover{background:#23475b;border-color:#507180}.tools{gap:6px}
+.hero{padding:30px 0 22px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font:700 clamp(31px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-1.1px}h2{font-size:20px;line-height:1.25;letter-spacing:-.45px}h3{font-size:17px;line-height:1.3}p{color:var(--muted)}.meta{gap:7px;color:var(--muted);font-size:13px;margin-top:9px;flex-wrap:wrap}.meta svg{width:15px;height:15px}.hero .tools{gap:10px}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:21px}
+nav button{padding:13px 16px;flex-direction:column;align-items:stretch;gap:4px;justify-content:space-between;text-align:left;color:var(--muted);border-color:var(--line);font-size:13px;border-radius:13px}nav b{display:flex;justify-content:space-between;align-items:center;font-size:28px;color:var(--ink);line-height:1.2}nav svg{color:var(--teal);width:22px;height:22px}nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}nav [aria-pressed=true] b{color:white}nav [aria-pressed=true] svg{color:#8de2c8}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 7px #16313e04}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;align-items:start;gap:20px}.bar{padding:20px 22px 17px}.bar p{font-size:13px;margin-top:5px}
+.small,.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.25px;color:var(--teal)}.small{color:var(--muted);letter-spacing:.7px}
+.row{border-radius:0;border:0;border-top:1px solid var(--line);padding:19px 18px;display:grid;grid-template-columns:34px minmax(0,1fr) auto 16px;gap:13px;width:100%;text-align:left;justify-content:initial;font-weight:400}
+.row[aria-pressed=true]{background:#edf8f4;box-shadow:inset 4px 0 var(--teal)}
+.rank{align-self:start;padding-top:4px;color:#607682;font-variant-numeric:tabular-nums;font-size:13px;text-align:center}.row b{font-size:15px;line-height:1.35;display:block}.sub{display:block;color:var(--muted);margin-top:5px;font-size:13px}.row svg{color:#5c747d}.tag{font-size:12px;color:#1d566d;font-weight:600;background:#e9f2f8;border-radius:6px;display:inline-block;padding:4px 9px}.green{background:var(--mint);color:#075e54}.gold{background:#fff1d8;color:#815313}.grey{color:#485767;background:#edf0f5}.tags{gap:6px;flex-wrap:wrap}
+.note{padding:14px 21px;background:#f9fbfb;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}.detail{padding:22px 24px}.detail h2{margin:9px 0 3px;font-size:22px}.detail .tags{margin:14px 0 18px}.detail p{font-size:14px}.detail .bar{padding:0}.facts{border-top:1px solid var(--line);margin:0 0 17px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.facts div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right;font-weight:600}.detail h3{font-size:14px;margin-bottom:5px}.controls{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.controls .tools{margin-top:9px;flex-wrap:wrap}.controls button{font-size:13px;padding:9px 12px}.alert{border-radius:10px;background:#e2f2ed;color:#174e4c;font-size:14px;margin-bottom:18px;padding:14px 17px}.alert:empty{display:none}.alert strong{display:block;margin-bottom:2px}
+footer{color:var(--muted);font-size:13px;padding:24px 0 32px;display:flex;gap:9px;align-items:flex-start}footer svg{margin-top:1px}
+dialog{padding:0;border:none;border-radius:16px;color:var(--ink);width:min(540px,94%);max-height:89dvh;box-shadow:0 18px 60px #0003}dialog::backdrop{background:#0d283c88}dialog .bar{padding:13px 19px 13px 25px;border-bottom:1px solid var(--line);background:white;position:sticky;top:0}dialog .bar button{padding:8px;width:44px}.copy{padding:20px 25px 26px}.copy p{margin:6px 0 18px;font-size:14px}.copy h3{font-size:16px}.copy ul{padding:0 0 0 20px;font-size:14px;color:var(--muted)}.copy li{margin:6px 0}.copy .tools{flex-wrap:wrap}.empty{padding:24px 20px;border-top:1px solid var(--line)}.empty button{margin-top:17px}.back{display:none}
+@media(max-width:980px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr;gap:12px}.row{grid-template-columns:24px 1fr 18px;gap:5px 10px}.row .tag{grid-column:2;justify-self:start}.row svg{grid-column:3;grid-row:1/3}.row .rank{grid-row:1/3}.detail{padding:18px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:20px 0 15px;gap:15px}.hero .tools{width:100%}.hero button{flex:1;padding:8px;font-size:13px}header .wrap{min-height:61px}.brand{font-size:25px;gap:6px}.brand svg{width:27px}.brand small{font-size:10px;padding-left:8px;letter-spacing:.4px}.wrap{width:93%}header button{padding:5px;min-width:44px}header button span{display:none}nav{gap:6px;margin-bottom:14px}nav button{font-size:12px;padding:10px 9px;gap:6px}nav b{font-size:23px}nav svg{width:18px;height:18px}.bar{padding:15px 17px}.row{padding:14px 12px}.back{display:flex;padding:0;border:0;color:var(--teal);min-height:36px;margin-bottom:10px}.meta{font-size:12px}.detail h2{font-size:20px}.note{padding:12px 15px}.controls .tools button{flex:auto}.alert{font-size:13px}.copy{padding:18px}footer{padding-top:16px}}
+@media(max-width:380px){nav button{font-size:11px;padding:8px 6px}.brand small{max-width:84px}.hero .tools{gap:5px}.hero button{font-size:12px}.tools{gap:2px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><path d="M23 9 18.5 18.5 9 23 13.5 13.5Z" fill="currentColor"/><path d="m14 14 4 4" stroke="#112d40"/></svg>Pursuit<small>Synthetic demo</small></div><div class="tools"><button data-do="guide" aria-label="How it works" title="How it works"></button><button data-do="reset" aria-label="Reset demo" title="Reset demo"></button></div></div></header>
+<main class="wrap"><div class="hero"><div><h1>Application workspace</h1><div class="meta" id="stamp"></div></div><div class="tools"><button data-do="wrap"></button><button data-do="scan" class="primary"></button></div></div>
+<nav aria-label="Queue views" id="views"></nav>
+<div id="notice" class="alert" role="status"></div>
+<div class="grid"><section id="queue" class="panel" aria-label="Queue" tabindex="-1"></section><section id="detail" class="panel detail" aria-label="Selected opportunity" tabindex="-1"></section></div>
+<footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5Z"/><path d="m8 12 3 3 5-6"/></svg><span>Private review · All records and times are fictional. Changes last only in this tab. The live dashboard is read-only. This demo has no live connections.</span></footer></main>
+<dialog aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><button data-do="close" aria-label="Close"></button></div><div class="copy" id="content"></div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const icons={
+guide:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.4',
+reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
+scan:'M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5M2 12h20',
+wrap:'M6 2h9l4 4v16H5V2Zm8 0v5h5M9 12h6m-6 5h6',
+today:'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16M9 15l2 2 4-4',
+pursuit:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-2.5 5.5L8 16l2.5-5.5Z',
+verify:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 6 6M8 10l2 2 3-4',
+hold:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9v6m4-6v6',
+sent:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 6-6',
+past:'M3 12a9 9 0 1 1 3 7M3 5v7h6m3-5v5l4 2',
+arrow:'m9 6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',close:'M6 6l12 12M6 18 18 6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2'
+};
+const ico=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const dialog=document.querySelector('dialog');
+for(const [k,l] of Object.entries({guide:'How it works',reset:'Reset demo',wrap:'Daily wrap',scan:'Simulate scan',close:''}))document.querySelector('[data-do="'+k+'"]').innerHTML=ico(k)+'<span>'+l+'</span>';
+const views={
+today:['Today’s actions','Today’s actions','Ranked work you can act on now.',['ready','open','start']],
+pursuit:['Pursuit','Pursuit','Unsubmitted work, including deliberate pauses.',['ready','open','start','pause']],
+verify:['Verification','Verification','Check the evidence before deciding to pursue or close.',['verify']],
+hold:['Holds','Technical & date holds','Keep application errors separate from planned waits.',['error','date']],
+sent:['Submitted','Submitted / active','Confirmed applications awaiting a final decision.',['sent','interview']],
+past:['History','History','Preserve the original decision and submission evidence.',['rejected','closed','skip']]};
+const states={
+ready:['Ready to submit','green','Pursue','Ready for submission'],
+open:['In progress','','Pursue','Application open'],
+start:['Open application','','Pursue','Not started'],
+pause:['On hold','grey','Hold','Paused'],
+verify:['Manual review','gold','Hold / verify','Evidence needed'],
+error:['Technical hold','gold','Retry','Application blocked'],
+date:['Date hold','grey','Wait','Scheduled review'],
+sent:['Submitted','green','Monitor','Confirmation received'],
+interview:['Interview','','Monitor','Interview scheduled'],
+rejected:['Rejected','grey','Archive','Employer declined'],
+closed:['Closed','grey','Archive','Closure verified'],
+skip:['Skipped','grey','Skip','Decision recorded']};
+function record(id,org,role,mode,s,why,tag,priority,carry=false){return {id,org,role,mode,s,why,tag,priority,carry,submitted:['sent','interview','rejected'].includes(s),today:false,events:s==="verify"?[tag]:[]}}
+let rows,view,selected,scanned,log;
+function reset(){
+rows=[
+record('F-101','Alder & Kite','Product Strategy Lead','Remote','ready','The draft is complete and the deadline is today. A completed form alone cannot establish submission. Check for a receipt.','Due today',1,true),
+record('F-102','Marble Finch','Analytics Program Manager','Hybrid','open','The draft was started yesterday. Finish the experience section and review the answers before submission.','Carryover',2,true),
+record('F-103','Tern & Hollow','Operations Lead','Remote','start','The employer listing and application path agree. Open the form to begin.','New action',3),
+record('F-104','Northloom Studio','Planning Manager','Hybrid','pause','A stronger opportunity is already in progress. Keep this role visible without creating another task.','Deliberate pause',7),
+record('F-105','Cobalt Orchard','Reporting Lead','Remote listed','verify','One listing allows remote work. The application asks for local residency. Check the location rule with the employer before proceeding.','Location conflict',6),
+record('F-106','Riverquill Works','Product Operations Manager','Remote','error','The form stopped during submission and no receipt appeared. Check the application history before retrying to avoid a duplicate.','Missing receipt',4,true),
+record('F-107','Loft & Lichen','Insights Director','Hybrid','date','The application window opens on May 16. Keep the role out of today’s actions until the review date.','Review May 16',8),
+record('F-108','Juniper Arc','Strategy Manager','Remote','sent','A receipt was recorded on May 12. No employer decision has arrived.','Receipt on file',9),
+record('F-109','Quartz Ferry','Planning Lead','Hybrid','interview','An invitation followed a confirmed application. The interview remains an active stage.','Interview May 18',10),
+record('F-110','Paper Current','Portfolio Analyst','Remote','rejected','The employer declined the application on May 9. A repeat listing with the same posting ID must not reopen it.','Prior decision',11),
+record('F-111','Fable Inlet','Delivery Manager','On-site','skip','The work arrangement fell outside the search criteria. This was a candidate decision before submission.','Never submitted',12)];
+view='today';selected='F-101';scanned=false;log=[];$('notice').innerHTML='';render()}
+const current=()=>rows.find(r=>r.id===selected);
+const list=v=>rows.filter(r=>views[v][3].includes(r.s)).sort((a,b)=>a.priority-b.priority);
+const button=(k,l,p=false)=>'<button data-do="'+k+'"'+(p?' class="primary"':'')+'>'+l+'</button>';
+const tag=(l,c='')=>'<span class="tag '+c+'">'+l+'</span>';
+const pair=(a,b)=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>';
+const outcomes={rejected:'Rejected',closed:'Closed by employer',skip:'Skipped by candidate',interview:'Interview scheduled',sent:'Pending'};
+const actions={ready:[['receipt','Check receipt'],['block','Simulate form error']],open:[['finish','Complete draft'],['block','Simulate form error']],start:[['begin','Start draft'],['pause','Pause']],pause:[['resume','Resume pursuit']],verify:[['resolve','Review evidence']],error:[['retry','Check application history']],date:[],sent:[['invite','Simulate invitation']]};
+function render(){
+$('stamp').innerHTML=ico('clock')+'Sample day · May 14 &nbsp; / &nbsp; Refreshed '+(scanned?'9:30':'8:30')+' AM';
+$('views').innerHTML=Object.entries(views).map(([k,v])=>'<button data-do="view" data-key="'+k+'" aria-pressed="'+(k===view)+'"><span>'+v[0]+'</span><b>'+list(k).length+ico(k)+'</b></button>').join('');
+let items=list(view);if(!items.some(r=>r.id===selected))selected=items[0]?.id;
+let v=views[view];
+$('queue').innerHTML='<div class="bar"><div><h2>'+v[1]+'</h2><p>'+v[2]+'</p></div></div>'+items.map((r,i)=>'<button class="row" data-do="select" data-key="'+r.id+'" aria-pressed="'+(selected===r.id)+'"><span class="rank">'+String(i+1).padStart(2,'0')+'</span><span><b>'+r.role+'</b><span class="sub">'+r.org+' · '+r.tag+'</span></span>'+tag(...states[r.s].slice(0,2))+ico('arrow')+'</button>').join('')+(items.length?'':'<div class="empty"><p>No records in this view.</p>'+button('home','Return to today')+'</div>')+'<div class="note">'+(view==='today'?'Today’s actions also appear in Pursuit. Each role keeps one record.':view==='verify'?'A failed lookup is insufficient evidence of closure.':view==='pursuit'?'An active record can be paused without a task for today.':view==='hold'?'A scan access issue belongs in Verification. An interrupted application belongs here.':view==='sent'?'An interview advances the existing record. It does not add another submission.':'A skipped opportunity and an employer rejection have different histories.')+'</div>';
+let r=current();
+if(!r){$('detail').innerHTML='<h2>Review complete</h2><p>Choose another queue to explore the sample records.</p>';return}
+let s=states[r.s],controls=actions[r.s]||[];
+$('detail').innerHTML='<button class="back" data-do="back">'+ico('back')+'Back to queue</button><div class="bar"><span class="eyebrow">Opportunity details</span><span class="small">'+r.id+'</span></div><h2>'+r.role+'</h2><p>'+r.org+' · '+r.mode+'</p><div class="tags">'+tag(s[0],s[1])+(r.carry&&!r.submitted?tag('Carryover','grey'):'')+'</div><dl class="facts">'+pair('Decision',s[2])+pair('Stage',s[3])+pair('Submission',r.submitted?'Confirmed':r.s==='error'?'Unconfirmed':'Not submitted')+pair('Outcome',outcomes[r.s]||'None recorded')+'</dl><h3>Why it’s here</h3><p>'+r.why+'</p>'+(controls.length?'<div class="controls"><div class="small">Simulate a source update</div><div class="tools">'+controls.map(([k,l],i)=>button(k,l,!i)).join('')+'</div></div>':'')+(r.events.length?'<div class="controls"><h3>Sample record history</h3><p>'+r.events.join('<br>')+'</p></div>':'');
+}
+function modal(title,html){$('modalTitle').textContent=title;$('content').innerHTML=html;dialog.showModal();dialog.scrollTop=0}
+function message(head,body){$('notice').innerHTML='<strong>'+head+'</strong>'+body}
+function moveFocus(id){let el=$(id);el.focus({preventScroll:true});if(matchMedia('(max-width:760px)').matches||el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})}
+function change(state,queue,why,tagText,event){
+let r=current();r.s=state;r.why=why;r.tag=tagText;
+if(state==='sent'){r.submitted=true;r.today=true}
+r.events.push(event);log.unshift(r.id+' · '+event);view=queue;
+message(r.org+' · '+event,'Now in '+views[view][1]+'. '+(r.submitted?'Submission confirmed.':'No submission recorded.'));
+render();moveFocus('detail')
+}
+function scan(){
+let sample=[['F-103','Tern & Hollow'],['F-110','Paper Current'],['F-112','Mossline Atlas']];
+let added=0,matched=0,protectedCount=0;
+for(const [id,org] of sample){
+let r=rows.find(x=>x.id===id&&x.org===org);
+if(r){if(['rejected','closed','skip'].includes(r.s)||r.submitted)protectedCount++;else matched++;continue}
+rows.push(record(id,org,'Business Systems Lead','Hybrid','verify','The employer search still lists this role, but the application page says “filled.” Check the exact posting ID before changing its status.','Conflicting notices',0));added++;
+}
+scanned=true;view='verify';selected=list(view).find(r=>r.id==='F-112')?.id||list(view)[0]?.id;
+message('Simulated scan · 3 listings checked','New reviews '+added+' · Existing matches '+matched+' · Protected history '+protectedCount+'. '+(added?'Review the conflicting notices below.':'No duplicate work was created.'));
+render();moveFocus('notice')
+}
+function wrap(){
+const group=(title,items)=>'<h3>'+title+' · '+items.length+'</h3>'+(items.length?'<ul>'+items.map(r=>'<li>'+r.org+' — '+states[r.s][0]+'</li>').join('')+'</ul>':'<p>None for this sample day.</p>');
+modal('Daily wrap · May 14','<p>Fictional snapshot of '+rows.length+' distinct opportunities. Carryover is a subset of unfinished work.</p>'+group('Confirmed submissions today',rows.filter(r=>r.today))+group('Closures today',rows.filter(r=>r.s==='closed'))+group('Outstanding actions',list('today'))+group('Awaiting verification',list('verify'))+group('Technical and date holds',list('hold'))+group('Carryover',rows.filter(r=>r.carry&&!r.submitted))+(log.length?'<h3>Simulated changes</h3><ul>'+log.map(l=>'<li>'+l+'</li>').join('')+'</ul>':''))
+}
+function guide(){modal('How it works','<h3>Try the conflicting listing</h3><p>Select <b>Simulate scan</b>, then <b>Review evidence</b> for Mossline Atlas. Choose a verified outcome. Run the scan again to see how prior decisions survive a repeated listing.</p><h3>Test a blocked application</h3><p>In Today’s actions, choose Alder & Kite. Simulate a form error, then check the history in Holds. A receipt moves the same record to Submitted. Without one, the draft can return to Today’s actions.</p><h3>Implemented in Pursuit</h3><p>Morning and evening discovery scans are configured to match prior history and flag unresolved questions. A separate hourly refresh feeds the authenticated, read-only dashboard. It checks for updates every minute. Mobile and desktop views use the same queue rules.</p><h3>Simulated here</h3><p>Buttons stand in for evidence and source updates. This offline example uses fixed priorities, fictional times and an employer plus posting ID match. The live workflow also considers normalized links. Reset or reload to discard changes.</p><h3>Proposed for evaluation</h3><p>Compare posting and discovery dates side by side. Measure how often manual review overturns a closure notice. No results are assumed.</p>'+button('close','Return to workspace',true))}
+function options(t,p,arr){modal(t,'<p>'+p+'</p><div class="tools">'+arr.map(([k,l],i)=>button(k,l,i===0)).join('')+button('close','Cancel')+'</div>')}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;let k=b.dataset.do;if(dialog.open)dialog.close();
+switch(k){
+case 'close':return;
+case 'guide':return guide();
+case 'reset':return reset();
+case 'wrap':return wrap();
+case 'scan':return scan();
+case 'back':return moveFocus('queue');
+case 'home':case 'view':view=b.dataset.key||'today';selected=null;$('notice').textContent='';render();moveFocus('queue');return;
+case 'select':selected=b.dataset.key;render();moveFocus('detail');return;
+case 'resolve':return current().id==='F-112'?options('Review the posting ID','Choose a fictional finding. If the sources still disagree, leave the review open.',[['verified','Employer confirms open'],['closed','Employer confirms closure'],['unresolved','Still uncertain']]):options('Review the location rule','Choose the result of a fictional employer check.',[['verified','Location eligible'],['skip','Location ineligible'],['unresolved','Still uncertain']]);
+case 'unresolved':return change('verify','verify',current().why,current().tag,'Evidence still inconclusive');
+case 'verified':return change('start','today','A manual check resolved the original question. The role is eligible and the posting is open. Start a draft when ready.','Verified open','Verified for pursuit');
+case 'closed':return change('closed','past','The employer confirmed that the exact opening closed. The candidate never submitted an application.','Confirmed closed','Closure confirmed');
+case 'skip':return change('skip','past','The location requirement was confirmed. The candidate chose not to pursue.','Location mismatch','Skipped after review');
+case 'pause':return change('pause','pursuit','A deliberate pause preserves the record without adding a task for today.','Deliberate pause','Paused by reviewer');
+case 'resume':return change('start','today','The deliberate pause has ended. Review the application form.','Resumed','Pursuit resumed');
+case 'begin':return change('open','today','The form is open. Review the draft before submission.','Draft started','Draft opened');
+case 'finish':return change('ready','today','The form is complete. Only evidence of a successful submission can move it to Submitted.','Awaiting receipt','Draft completed');
+case 'block':return change('error','hold','The application stopped before a receipt appeared. Check the employer’s application history before trying again.','Missing receipt','Application blocked');
+case 'receipt':case 'retry':return options('Check for a receipt','Simulate checking the application history for '+current().org+'. A missing receipt alone does not prove failure. No application will be sent.',[['confirmed','Receipt confirmed'],['absent','Only a draft exists'],['unclear','Status unclear']]);
+case 'unclear':return change('error','hold','No reliable receipt or draft status is available. Pause to avoid a duplicate application.','Needs evidence','Awaiting confirmation');
+case 'absent':return change('open','today','The application history shows only a saved draft. Resume the existing form.','Resume draft','Draft verified');
+case 'confirmed':return change('sent','sent','A fictional receipt confirms submission. Keep the existing record while awaiting an employer response.','Receipt on file','Receipt confirmed');
+case 'invite':return change('interview','sent','An invitation arrived for this confirmed application. The same record continues into the interview stage.','Interview May 19','Interview scheduled');
+}});
+$('notice').tabIndex=-1;reset();
+</script></body></html>
